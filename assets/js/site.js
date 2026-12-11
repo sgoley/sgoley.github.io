@@ -638,10 +638,12 @@
       if (!event.matches) navMenu.open = true;
     });
     document.addEventListener("click", (event) => {
-      if (navMenu.open && !navMenu.contains(event.target)) navMenu.open = false;
+      if (mobileNav.matches && navMenu.open && !navMenu.contains(event.target)) {
+        navMenu.open = false;
+      }
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") navMenu.open = false;
+      if (mobileNav.matches && event.key === "Escape") navMenu.open = false;
     });
   }
 

@@ -724,14 +724,14 @@ def _fetch_latest_run(owner: str, repo: str, default_branch: str) -> Dict[str, A
     try:
         data = _gh_request(
             f"https://api.github.com/repos/{owner}/{repo}/actions/runs"
-            f"?per_page=1&branch={default_branch}"
+            f"?per_page=30&branch={default_branch}"
         )
     except (OSError, urllib.error.URLError, json.JSONDecodeError):
         return None
     runs = data.get("workflow_runs") or []
     if not runs:
         return None
-    run = runs[0]
+    run = next((r for r in runs if r.get("event") != "dynamic"), runs[0])
     return {
         "name": run.get("name") or "CI",
         "status": run.get("status") or "",
@@ -944,7 +944,7 @@ def render_site_footer(prefix: str = "") -> str:
     </div>
   </footer>
 
-  <script src="{prefix}assets/js/site.js?v=3"></script>"""
+  <script src="{prefix}assets/js/site.js?v=4"></script>"""
 
 
 def _page_shell(
@@ -1435,7 +1435,9 @@ def _repo_doc_map(
 _REPO_EXPLAINERS = {
     "sgoley.github.io": "Source for this site — markdown content in, generated pages and a GitHub-powered profile out.",
     "sgoley": "The README shown at the top of github.com/sgoley.",
-    "bqrest": "A thin Go client for calling BigQuery's REST API without the full SDK.",
+    "atlas86": "A local-web Jira and Confluence client rendered as a keyboard-first 80s phosphor-green terminal, with no Node or frontend build step.",
+    "bqrest": "A self-hosted, read-only Go REST gateway for allowlisted BigQuery tables and columns, paired with a config TUI.",
+    "t3code": "Fork of T3 Code — lightweight desktop and web GUI for coding agents.",
     "skills": "Skill specs for decision simulations and Tailscale operations, installed as one package.",
     "lake-sort": "Sorts dropzone files into a partitioned lake or Iceberg table, as a job an orchestrator can call.",
     "interactive-docs-chat-template": "Starter template for embedding an LLM chat box into a docs or static site.",
@@ -1800,7 +1802,9 @@ def main() -> None:
         print(
             f"Removed stale pages: articles={removed_articles}, projects={removed_projects}"
         )
-    print("Updated index.html, experience.html, articles.html, projects.html, about.html, and chat context")
+    print(
+        "Updated index.html, repositories.html, experience.html, articles.html, projects.html, about.html, and chat context"
+    )
 
 
 if __name__ == "__main__":

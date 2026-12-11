@@ -4,7 +4,7 @@ author: Scott Goley
 status: published
 published: 2026-05-11
 tags: [dbt, dbt-core, postgres, analytics-engineering, data-platform]
-featured: 1
+featured: 2
 shelf: install
 part: Built
 outcome: PostgreSQL macros for indexes, privileges, foreign data, and materialized views, published on dbt Hub.

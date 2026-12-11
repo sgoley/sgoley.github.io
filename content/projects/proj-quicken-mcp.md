@@ -4,7 +4,6 @@ author: Scott Goley
 status: published
 published: 2026-11-01
 tags: [python, mcp, duckdb, quicken, personal-finance]
-featured: 3
 shelf: install
 part: Built
 outcome: Turns a local Quicken export into a DuckDB database an assistant can query, with SQL limited to SELECT.

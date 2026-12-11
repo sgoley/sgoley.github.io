@@ -4,7 +4,7 @@ author: Scott Goley
 status: published
 published: 2026-11-01
 tags: [python, data-lake, iceberg, airflow, ingestion]
-featured: 2
+featured: 3
 shelf: install
 part: Built
 outcome: Sorts dropzone files into a partitioned lake or Iceberg table, as a job an orchestrator can call.
