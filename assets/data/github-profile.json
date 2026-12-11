@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:53:49.015618+00:00",
+  "generated_at": "2026-12-11T15:54:25.634411+00:00",
   "user": {
     "login": "sgoley",
     "name": "sgoley",
@@ -15,6 +15,19 @@
     "html_url": "https://github.com/sgoley"
   },
   "repos": [
+    {
+      "name": "sgoley.github.io",
+      "description": "",
+      "url": "https://github.com/sgoley/sgoley.github.io",
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "updated_at": "2026-12-11T15:54:11Z",
+      "default_branch": "main",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
     {
       "name": "glovebox",
       "description": "Glovebox: open, composable data-engineering sandbox definition with state carve-outs, logical time, governed tools, dual-layer agents, SPCS support, and slim OCI images.",
@@ -156,19 +169,6 @@
         "conclusion": "success",
         "url": "https://github.com/sgoley/sub-notes-public/actions/runs/42537674631"
       }
-    },
-    {
-      "name": "sgoley.github.io",
-      "description": "",
-      "url": "https://github.com/sgoley/sgoley.github.io",
-      "stars": 0,
-      "forks": 0,
-      "language": "HTML",
-      "updated_at": "2026-11-05T12:46:51Z",
-      "default_branch": "main",
-      "fork": false,
-      "archived": false,
-      "private": false
     },
     {
       "name": "paseo-model-fusion",
@@ -1501,7 +1501,7 @@
   ],
   "total_stars": 60,
   "contributions": {
-    "total": 4088,
+    "total": 4089,
     "weeks": [
       [
         {
@@ -3456,7 +3456,7 @@
         {
           "date": "2026-12-11",
           "level": 1,
-          "count": 8
+          "count": 9
         },
         null
       ]
