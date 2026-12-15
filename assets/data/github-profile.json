@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T15:54:25.634411+00:00",
+  "generated_at": "2026-12-15T10:31:49.345864+00:00",
   "user": {
     "login": "sgoley",
     "name": "sgoley",
     "bio": "Full Stack Data",
     "avatar_url": "https://avatars.githubusercontent.com/u/10283176?v=4",
-    "followers": 18,
+    "followers": 17,
     "following": 50,
     "public_repos": 107,
     "location": "Remote",
@@ -16,26 +16,13 @@
   },
   "repos": [
     {
-      "name": "sgoley.github.io",
-      "description": "",
-      "url": "https://github.com/sgoley/sgoley.github.io",
-      "stars": 0,
-      "forks": 0,
-      "language": "HTML",
-      "updated_at": "2026-12-11T15:54:11Z",
-      "default_branch": "main",
-      "fork": false,
-      "archived": false,
-      "private": false
-    },
-    {
       "name": "glovebox",
       "description": "Glovebox: open, composable data-engineering sandbox definition with state carve-outs, logical time, governed tools, dual-layer agents, SPCS support, and slim OCI images.",
       "url": "https://github.com/sgoley/glovebox",
       "stars": 1,
       "forks": 0,
       "language": "Python",
-      "updated_at": "2026-12-11T14:57:42Z",
+      "updated_at": "2026-12-15T05:10:05Z",
       "default_branch": "main",
       "fork": false,
       "archived": false,
@@ -44,8 +31,21 @@
         "name": "CI",
         "status": "completed",
         "conclusion": "success",
-        "url": "https://github.com/sgoley/glovebox/actions/runs/48808068635"
+        "url": "https://github.com/sgoley/glovebox/actions/runs/49468785128"
       }
+    },
+    {
+      "name": "hubcap",
+      "description": "This app adds modules to the hubsite at hub.getdbt.com",
+      "url": "https://github.com/sgoley/hubcap",
+      "stars": 0,
+      "forks": 0,
+      "language": "",
+      "updated_at": "2026-12-14T07:08:03Z",
+      "default_branch": "main",
+      "fork": true,
+      "archived": false,
+      "private": false
     },
     {
       "name": "snowcap",
@@ -54,9 +54,36 @@
       "stars": 0,
       "forks": 0,
       "language": "",
-      "updated_at": "2026-12-08T13:58:15Z",
+      "updated_at": "2026-12-14T06:58:18Z",
       "default_branch": "main",
       "fork": true,
+      "archived": false,
+      "private": false
+    },
+    {
+      "name": "dbt-holidates",
+      "description": "A public \"seed\" calendar of important dates",
+      "url": "https://github.com/sgoley/dbt-holidates",
+      "stars": 0,
+      "forks": 0,
+      "language": "",
+      "updated_at": "2026-12-14T06:54:56Z",
+      "default_branch": "main",
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "latest_run": null
+    },
+    {
+      "name": "sgoley.github.io",
+      "description": "",
+      "url": "https://github.com/sgoley/sgoley.github.io",
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "updated_at": "2026-12-11T15:54:28Z",
+      "default_branch": "main",
+      "fork": false,
       "archived": false,
       "private": false
     },
@@ -254,7 +281,7 @@
       "name": "quicken-mcp-server",
       "description": "A python based mcp server (with embedded duckdb) to interact with Quicken data via an LLM Client.",
       "url": "https://github.com/sgoley/quicken-mcp-server",
-      "stars": 21,
+      "stars": 20,
       "forks": 3,
       "language": "Python",
       "updated_at": "2026-09-14T15:03:53Z",
@@ -282,20 +309,6 @@
         "conclusion": "success",
         "url": "https://github.com/sgoley/unofficial-apache-airflow-providers-linear/actions/runs/34843570435"
       }
-    },
-    {
-      "name": "dbt-holidates",
-      "description": "A public \"seed\" calendar of important dates",
-      "url": "https://github.com/sgoley/dbt-holidates",
-      "stars": 0,
-      "forks": 0,
-      "language": "",
-      "updated_at": "2026-09-13T13:04:50Z",
-      "default_branch": "main",
-      "fork": false,
-      "archived": false,
-      "private": false,
-      "latest_run": null
     },
     {
       "name": "muxi",
@@ -455,19 +468,6 @@
       "archived": false,
       "private": false,
       "latest_run": null
-    },
-    {
-      "name": "hubcap",
-      "description": "This app adds modules to the hubsite at hub.getdbt.com",
-      "url": "https://github.com/sgoley/hubcap",
-      "stars": 0,
-      "forks": 0,
-      "language": "",
-      "updated_at": "2026-04-29T22:16:13Z",
-      "default_branch": "main",
-      "fork": true,
-      "archived": false,
-      "private": false
     },
     {
       "name": "hub.getdbt.com",
@@ -1499,47 +1499,10 @@
       "latest_run": null
     }
   ],
-  "total_stars": 60,
+  "total_stars": 59,
   "contributions": {
-    "total": 4089,
+    "total": 4113,
     "weeks": [
-      [
-        {
-          "date": "2025-12-07",
-          "level": 1,
-          "count": 1
-        },
-        {
-          "date": "2025-12-08",
-          "level": 0,
-          "count": 0
-        },
-        {
-          "date": "2025-12-09",
-          "level": 1,
-          "count": 12
-        },
-        {
-          "date": "2025-12-10",
-          "level": 1,
-          "count": 6
-        },
-        {
-          "date": "2025-12-11",
-          "level": 0,
-          "count": 0
-        },
-        {
-          "date": "2025-12-12",
-          "level": 0,
-          "count": 0
-        },
-        {
-          "date": "2025-12-13",
-          "level": 0,
-          "count": 0
-        }
-      ],
       [
         {
           "date": "2025-12-14",
@@ -3456,8 +3419,33 @@
         {
           "date": "2026-12-11",
           "level": 1,
-          "count": 9
+          "count": 18
         },
+        {
+          "date": "2026-12-12",
+          "level": 1,
+          "count": 2
+        }
+      ],
+      [
+        {
+          "date": "2026-12-13",
+          "level": 1,
+          "count": 19
+        },
+        {
+          "date": "2026-12-14",
+          "level": 1,
+          "count": 8
+        },
+        {
+          "date": "2026-12-15",
+          "level": 1,
+          "count": 5
+        },
+        null,
+        null,
+        null,
         null
       ]
     ]
