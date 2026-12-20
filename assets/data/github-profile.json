@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:15:40.207157+00:00",
+  "generated_at": "2026-12-20T21:17:57.863001+00:00",
   "user": {
     "login": "sgoley",
     "name": "sgoley",
@@ -15,6 +15,19 @@
     "html_url": "https://github.com/sgoley"
   },
   "repos": [
+    {
+      "name": "sgoley.github.io",
+      "description": "",
+      "url": "https://github.com/sgoley/sgoley.github.io",
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "updated_at": "2026-12-20T21:17:38Z",
+      "default_branch": "main",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
     {
       "name": "snowcap",
       "description": "Snowcap - Snowflake infrastructure-as-code. Provision Snowflake resources, Manage RBAC, users, roles, and grants.",
@@ -59,19 +72,6 @@
         "conclusion": "success",
         "url": "https://github.com/sgoley/glovebox/actions/runs/50089678036"
       }
-    },
-    {
-      "name": "sgoley.github.io",
-      "description": "",
-      "url": "https://github.com/sgoley/sgoley.github.io",
-      "stars": 0,
-      "forks": 0,
-      "language": "HTML",
-      "updated_at": "2026-12-15T10:31:52Z",
-      "default_branch": "main",
-      "fork": false,
-      "archived": false,
-      "private": false
     },
     {
       "name": "dbt-holidates",
@@ -1501,7 +1501,7 @@
   ],
   "total_stars": 60,
   "contributions": {
-    "total": 4176,
+    "total": 4177,
     "weeks": [
       [
         {
@@ -3431,7 +3431,7 @@
         {
           "date": "2026-12-20",
           "level": 1,
-          "count": 12
+          "count": 13
         },
         null,
         null,
