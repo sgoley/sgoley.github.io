@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Semantic Variance Atlas — Scott Goley</title>
+  <meta name="description" content="A pre-calculated map of statistically significant explanatory variance across every dependent metric and independent business lever, grounding probabilistic AI analyst agents before they write a single SQL query.">
+  <meta property="og:title" content="The Semantic Variance Atlas — A Deterministic Map for Probabilistic Analysts">
+  <meta property="og:description" content="AI agents are generative and probabilistic. Analytics needs an agreed-upon map of statistically significant variance across every metric and lever.">
+  <meta property="og:url" content="https://scottgoley.com/VarianceAtlas/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TK7DSRV');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BFSYS2PX3G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BFSYS2PX3G');
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TK7DSRV"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="../index.html" class="nav-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12c7b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+            <line x1="9" y1="3" x2="9" y2="18"></line>
+            <line x1="15" y1="6" x2="15" y2="21"></line>
+          </svg>
+        </span>
+        <span>Variance Atlas</span>
+        <span class="brand-badge">Architecture</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="../articles.html">Writing</a></li>
+          <li><a href="#problem">The Mismatch</a></li>
+          <li><a href="#interactive">Interactive Map</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#benchmark">A/B Proof</a></li>
+          <li>
+            <a href="https://gist.github.com/sgoley/47616d9e3c0b496f509343a7d4bfd1e1" target="_blank" rel="noopener" class="gist-btn">
+              <span>Read Full Spec</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>PRE-CALCULATED VARIANCE MAP • ZERO-SCAN MCP</span>
+        </div>
+        <h1>A deterministic map for <span class="hero-gradient">probabilistic</span> analysts.</h1>
+        <p class="hero-desc">
+          LLM solvers are generative and probabilistic by nature. Ask slightly rephrased versions of <em>"why did margin move?"</em> and a SQL agent wanders down different branches, overfits high-cardinality noise, or restates accounting identities. The <strong>Semantic Variance Atlas</strong> pre-calculates an agreed-upon map of statistically significant variance across every metric and business lever—so every run anchors to the same ground truth before touching the warehouse.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#interactive" class="btn-primary">
+            <span>Explore Interactive Atlas</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#benchmark" class="btn-secondary">
+            <span>See Blind A/B Results</span>
+          </a>
+        </div>
+
+        <div class="hero-badges">
+          <div class="hero-badge-item">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>Out-of-fold CV stepwise R&sup2;</span>
+          </div>
+          <div class="hero-badge-item">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>Kitagawa / Brinson mix-vs-rate</span>
+          </div>
+          <div class="hero-badge-item">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>Leak-free stop-digging gauge</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Probabilistic Solver vs. Deterministic Atlas Stage -->
+      <div class="solver-stage" aria-label="Interactive probabilistic solver comparison">
+        <div class="stage-top">
+          <div>
+            <div class="stage-eyebrow">AGENT SOLVER BEHAVIOR SIMULATOR</div>
+          </div>
+          <div class="mode-switch" role="tablist" aria-label="Solver mode">
+            <button class="mode-btn active" data-mode="blind" role="tab" aria-selected="true">Blind SQL Agent</button>
+            <button class="mode-btn" data-mode="atlas" role="tab" aria-selected="false">+ Variance Atlas</button>
+          </div>
+        </div>
+
+        <div class="phrasing-row" id="phrasing-row">
+          <button class="phrasing-chip active" data-phrasing="0">"Why did gross margin move?"</button>
+          <button class="phrasing-chip" data-phrasing="1">"What drove margin variance?"</button>
+          <button class="phrasing-chip" data-phrasing="2">"Which segment hurt margin?"</button>
+        </div>
+
+        <div class="maze-canvas">
+          <svg class="maze-svg" id="maze-svg" viewBox="0 0 540 245" role="img" aria-label="Diagram comparing probabilistic wandering with deterministic atlas convergence"></svg>
+        </div>
+
+        <div class="stage-verdict" id="stage-verdict"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: The Mismatch -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">01 • The Core Mismatch</span>
+        <h2 class="section-title">Probabilistic solvers wander. Analytics demands shared statistical ground truth.</h2>
+        <p class="section-subtitle">
+          The PowerBI and Tableau era hired analysts to perform manual stepwise regression by hand—dragging dimensions into pivot tables until real KPI levers appeared. Text-to-SQL agents speed up that grid search, but leave its deepest failure modes intact.
+        </p>
+      </div>
+
+      <div class="card-grid-3">
+        <article class="glass-card">
+          <div class="card-icon icon-coral">01</div>
+          <h3>Phrasing Sensitivity &amp; Drift</h3>
+          <p>
+            An LLM samples a plausible next SQL query from a probability distribution. Rephrase the same executive question three ways and the agent explores three different dimension orders, stopping as soon as one slice looks compelling enough for a narrative.
+          </p>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-icon icon-gold">02</div>
+          <h3>In-Sample Overfitting Traps</h3>
+          <p>
+            Ask a SQL agent what explains variation and it naturally groups by high-cardinality dimensions like <code>brand</code>, <code>sku</code>, or <code>ticker</code>. In-sample R&sup2; looks impressive—even when out-of-fold predictive power is zero or negative.
+          </p>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-icon icon-cyan">03</div>
+          <h3>Tautologies &amp; Exogenous Blindness</h3>
+          <p>
+            Without explicit causal roles and an unexplained-residual boundary, agents cite downstream accounting fields (<em>"margin fell because supply cost rose"</em>) or keep slicing SQL during a payment outage whose real cause only exists in Slack or incident logs.
+          </p>
+        </article>
+      </div>
+
+      <div class="thesis-banner">
+        <div>
+          <h3>The Raster vs. Multi-Resolution Map Principle</h3>
+          <p>
+            A monthly KPI table is a raster image: zooming in only magnifies blurry pixels. Because aggregation obeys the Data Processing Inequality, no downstream LLM reasoning can reconstruct variance destroyed by upstream compression. Pairing a semantic catalog with pre-calculated, out-of-fold variance maps turns every <code>(dependent metric, independent lever)</code> pair into an agreed-upon coordinate before a single exploratory query runs.
+          </p>
+        </div>
+        <div class="thesis-eq">
+          Semantic Grammar (20%)<br>
+          + Variance Atlas (80%)<br>
+          = Grounded Agent Solver
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Variance Atlas Explorer -->
+  <section class="section" id="interactive">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">02 • Interactive Atlas Inspector</span>
+        <h2 class="section-title">What the agent reads before writing a single SQL query.</h2>
+        <p class="section-subtitle">
+          Every metric in the semantic layer compiles into a compact, read-only JSON card served in under a millisecond with zero warehouse scans. Switch across domains and real compiled scenarios below to inspect the exact stepwise drivers, mix-vs-rate splits, excluded proxies, and stop-digging signals.
+        </p>
+      </div>
+
+      <div class="explorer-shell">
+        <div class="domain-tabs" id="domain-tabs" role="tablist">
+          <button class="domain-tab active" data-domain="retail">Retail &amp; Operations</button>
+          <button class="domain-tab" data-domain="ecommerce">E-Commerce Star Schema</button>
+          <button class="domain-tab" data-domain="finance">Trading &amp; Microstructure</button>
+        </div>
+
+        <div class="scenario-pills" id="scenario-pills"></div>
+
+        <div class="question-quote" id="scenario-question"></div>
+
+        <div class="explorer-grid">
+          <!-- Left column: Stepwise Drivers + Delta Decomposition -->
+          <div>
+            <div class="atlas-panel">
+              <div class="panel-head">
+                <span class="panel-title">Stepwise Cross-Validated Variance (Incremental &Delta;R&sup2;)</span>
+                <span class="status-chip chip-cyan" id="driver-chip">5-FOLD OOF CV</span>
+              </div>
+              <div id="driver-bars"></div>
+              <div class="tag-list" id="proxy-tags"></div>
+            </div>
+
+            <div class="atlas-panel">
+              <div class="panel-head">
+                <span class="panel-title" id="delta-title">Period Delta: Mix vs. Rate Decomposition</span>
+                <span class="status-chip" id="delta-chip">EXACT IDENTITY</span>
+              </div>
+              <div class="kitagawa-grid" id="kitagawa-grid"></div>
+              <p class="kit-note" id="kitagawa-note"></p>
+            </div>
+          </div>
+
+          <!-- Right column: Residual / Stop-Digging Gauge + Live MCP JSON -->
+          <div>
+            <div class="atlas-panel">
+              <div class="panel-head">
+                <span class="panel-title">Residual &amp; Stop-Digging Gauge</span>
+                <span class="status-chip" id="residual-chip">NEXT ACTION</span>
+              </div>
+              <div class="gauge-bar">
+                <div class="gauge-explained" id="gauge-explained"></div>
+                <div class="gauge-unexplained" id="gauge-unexplained"></div>
+              </div>
+              <div class="gauge-meta">
+                <span id="meta-explained">Explained: 0%</span>
+                <span id="meta-unexplained">Unexplained: 0%</span>
+              </div>
+              <div class="action-box" id="action-box"></div>
+            </div>
+
+            <div class="atlas-panel">
+              <div class="panel-head">
+                <span class="panel-title">Governed MCP Card Payload (0 Warehouse Scans)</span>
+                <span class="status-chip chip-lime">&lt;0.4 ms p95</span>
+              </div>
+              <pre class="json-preview" id="json-preview"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Architecture & Cross-Domain Unification -->
+  <section class="section" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">03 • Compiler &amp; Sandbox Symbiosis</span>
+        <h2 class="section-title">One sufficient-statistics engine across every metric type and domain.</h2>
+        <p class="section-subtitle">
+          Compile near the warehouse in a single pass over <code>(count, weight, weighted_sum, weighted_sum_of_squares)</code>. Mount the immutable point-in-time atlas into a credential-free sandbox broker. Keep probabilistic agents anchored to deterministic metadata and surgical verification SQL.
+        </p>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="pipe-num">STAGE 01 • SEMANTIC YAML</div>
+          <h3>Metric &amp; Causal Contract</h3>
+          <p>Ingests dbt/MetricFlow or Ossie YAML, separating <code>lever</code> and <code>structural</code> dimensions from <code>downstream_proxy</code> tautologies before any statistics run.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">STAGE 02 • SINGLE-PASS STATS</div>
+          <h3>Out-of-Fold CV Compiler</h3>
+          <p>Computes 5-fold time-grouped cross-validated stepwise R&sup2; with empirical-Bayes shrinkage and support floors—sending high-cardinality noise straight to <code>dead_ends</code>.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">STAGE 03 • SHIFT &amp; RESIDUAL</div>
+          <h3>Kitagawa &amp; Stop-Digging</h3>
+          <p>Runs trailing regime-shift checks, exact symmetric mix-vs-rate attribution (identity error &lt;1e-10), and leak-free uniform-shock detection with zero incident labels.</p>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-num">STAGE 04 • GOVERNED BROKER</div>
+          <h3>Zero-Scan Sandbox MCP</h3>
+          <p>Serves immutable <code>0444</code> point-in-time cards via <code>list_metric_maps</code> and <code>inspect_metric_map</code>, enforcing logical <code>as_of</code> clocks and escalating exogenous flags to incident/memory layers.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric Type</th>
+              <th>Observation (y, w)</th>
+              <th>Delta Attribution</th>
+              <th>Real-World Domains</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>additive</strong></td>
+              <td>Row or fine-cell total, <code>w = 1</code></td>
+              <td>Exact segment waterfall</td>
+              <td>Revenue, order count, gross profit, event volume, notional traded</td>
+            </tr>
+            <tr>
+              <td><strong>ratio</strong></td>
+              <td><code>y = n / d</code>, <code>w = d &gt; 0</code></td>
+              <td>Symmetric Kitagawa mix-vs-rate</td>
+              <td>Gross margin %, checkout conversion, return rate, fill rate</td>
+            </tr>
+            <tr>
+              <td><strong>average</strong></td>
+              <td>Valid non-null observation, <code>w = 1</code></td>
+              <td>Symmetric Kitagawa mix-vs-rate</td>
+              <td>Fulfillment hours, ticket handle time, latency</td>
+            </tr>
+            <tr>
+              <td><strong>continuous</strong></td>
+              <td>Signed outcome, unit or exposure weight</td>
+              <td>Kitagawa / <strong>Brinson</strong> selection-vs-allocation</td>
+              <td>Portfolio &amp; equity returns, PnL, execution slippage</td>
+            </tr>
+            <tr>
+              <td><strong>dispersion</strong></td>
+              <td>Spread or volatility, unit or exposure weight</td>
+              <td>Symmetric Kitagawa mix-vs-rate</td>
+              <td>Intraday realized volatility, option spread bps, jump share</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Blind Head-to-Head A/B Proof -->
+  <section class="section" id="benchmark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">04 • Blind Empirical Proof</span>
+        <h2 class="section-title">What happened when two identical agents solved 8 executive questions blind.</h2>
+        <p class="section-subtitle">
+          We compiled 506 read-only atlas cards across 25 real semantic metrics spanning two business stacks (local retail with operational shocks + a 7-table e-commerce star schema), then ran two identical frontier analyst agents head-to-head: <strong>Control</strong> (SQL + semantic YAML + incident search) vs. <strong>Treatment</strong> (identical tools + read-only Variance Atlas).
+        </p>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">Graded Accuracy</div>
+          <div class="kpi-big">80 / 80</div>
+          <div class="kpi-sub">100% vs. 91.3% (0 vs. 1 false story)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">SQL Queries Run</div>
+          <div class="kpi-big">&minus;50.0%</div>
+          <div class="kpi-sub">11 vs. 22 (3 questions at 0 SQL)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Rows Scanned</div>
+          <div class="kpi-big">&minus;81.7%</div>
+          <div class="kpi-sub">4.68M vs. 25.60M profiled rows</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Physical Bytes Read</div>
+          <div class="kpi-big">&minus;80.4%</div>
+          <div class="kpi-sub">17.0 MB vs. 87.0 MB read</div>
+        </div>
+      </div>
+
+      <div class="ab-bars-card">
+        <div class="panel-head">
+          <span class="panel-title">Per-Question Head-to-Head Comparison (Q1–Q8)</span>
+          <div class="ab-metric-switch" role="tablist">
+            <button class="ab-btn active" data-ab="bytes">Bytes Read (MB)</button>
+            <button class="ab-btn" data-ab="sql">SQL Queries</button>
+            <button class="ab-btn" data-ab="score">Accuracy (/10)</button>
+          </div>
+        </div>
+        <div id="ab-chart"></div>
+
+        <div class="caveat-box">
+          <h4>Honest Limits &amp; Engineering Lessons</h4>
+          <ul>
+            <li><strong>Why Q6 mattered most:</strong> Without the Atlas, Control got fooled by high-cardinality <code>brand</code> slicing on e-commerce margin (scoring 3/10 with a false narrative and understating unexplained variance by 11 points). With the Atlas, Treatment scored 10/10 at zero SQL queries by reading <code>brand: overfits_cv</code> directly.</li>
+            <li><strong>Strong baselines still work on simple SQL:</strong> A strong frontier model still solved 7/8 questions accurately without the Atlas—at 2&times; the SQL queries and 5.5&times; the rows scanned.</li>
+            <li><strong>Serve over persistent MCP, not per-call CLI:</strong> Atlas reads take &lt;0.4 ms over a persistent host-brokered socket; shelling out per call hides that speed behind process startup overhead.</li>
+            <li><strong>Don't build table routing for small marts:</strong> Cloud warehouse scan floors (like 10 MiB on BigQuery) erase byte-routing savings until raw event tables scale well past the floor. Build the <em>Variance Atlas</em> first; add grain routing only where Lookup-vs-Oracle tests prove real scan savings.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Scott Goley &bull; The Semantic Variance Atlas</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../articles.html">Writing</a>
+        <a href="../index.html">Portfolio</a>
+        <a href="../articles/posts/post-6-variance-atlas.html">Markdown Essay</a>
+        <a href="https://gist.github.com/sgoley/47616d9e3c0b496f509343a7d4bfd1e1" target="_blank" rel="noopener">Technical Spec (Gist)</a>
+        <a href="https://github.com/sgoley" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

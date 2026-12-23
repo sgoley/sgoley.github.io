@@ -1008,10 +1008,21 @@ def _anchor(href: str, label: str, primary: bool = False) -> str:
 
 def render_summary_card(doc: StaticDoc, cta: str) -> str:
     summary = str(doc.metadata.get("outcome") or doc.excerpt or "No summary available yet.")
+    proof_url = str(doc.metadata.get("proof_url") or "").strip()
+    proof_label = str(doc.metadata.get("proof_label") or "Open").strip()
+    links: List[str] = []
+    if proof_url:
+        href = proof_url.lstrip("/") if proof_url.startswith("/") else proof_url
+        links.append(
+            f'<a class="card-btn card-btn-primary" href="{html.escape(href, quote=True)}">{html.escape(proof_label)}{_ICON_ARROW_RIGHT}</a>'
+        )
+    links.append(
+        f'<a class="card-btn card-btn-outline" href="{html.escape(doc.href, quote=True)}">{html.escape(cta)}{_ICON_ARROW_RIGHT}</a>'
+    )
     return f"""      <article class="card">
         <h2>{html.escape(doc.title)}</h2>
         <p>{html.escape(summary)}</p>
-        <div class="card-links"><a class="card-btn card-btn-outline" href="{html.escape(doc.href, quote=True)}">{html.escape(cta)}{_ICON_ARROW_RIGHT}</a></div>
+        <div class="card-links">{"".join(links)}</div>
       </article>"""
 
 
