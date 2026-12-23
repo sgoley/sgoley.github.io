@@ -37,14 +37,22 @@ For every known metric (`additive`, `ratio`, `average`, `continuous`, and `dispe
 4. **Excluded downstream proxies (`excluded_proxies`):** parsed directly from semantic YAML (`causal_role: downstream_proxy`) so tautologies never enter candidate searches or narratives.
 5. **Leak-free stop-digging gauge (`unexplained_residual`):** detects uniform cross-segment shocks and explained-variance collapses purely from warehouse statistics (zero incident labels), telling the agent to stop slicing SQL and check external incident or tribal context.
 
-## What Happened in a Blind Head-to-Head A/B Test
+## What Happened in a Blind Head-to-Head A/B Test (And What an Audit Caught)
 
-To test whether the Atlas actually helps rather than just sounding good on paper, we compiled 506 read-only cards across 25 semantic metrics spanning two business stacks (synthetic retail with planted operational shocks + a 7-table e-commerce star schema), plus verified cross-domain portability on financial returns and intraday realized volatility.
+To test whether the Atlas actually helps rather than just sounding good on paper, we compiled 506 read-only cards across 25 synthetic retail and e-commerce semantic metrics, plus ran a synthetic cross-domain portability check on financial returns and intraday realized volatility.
 
-We then ran two identical frontier analyst agents blindly across 8 executive diagnostic questions—**Control** (read-only SQL + semantic YAML + incident search) vs. **Treatment** (the exact same tools + read-only Variance Atlas):
+We then ran two identical frontier analyst agents (one run per arm) across 8 structured diagnostic questions—**Control** (read-only SQL + semantic YAML + incident search) vs. **Treatment** (the exact same tools + read-only Variance Atlas):
 
-- **Accuracy:** **80/80 (100%)** with the Atlas vs. **73/80 (91.3%)** without it (**0 vs. 1** false narratives—Control fell for in-sample `brand` overfitting on e-commerce gross margin and scored 3/10, while Treatment scored 10/10 with zero SQL queries).
-- **SQL queries:** **11 vs. 22 (−50%)**, with 3 of 8 questions resolved at 100% accuracy and **0 SQL queries**.
-- **Warehouse scan volume:** **−81.7% rows scanned** (4.68M vs. 25.60M) and **−80.4% physical bytes read** (17.0 MB vs. 87.0 MB), including **−95.9% bytes** on Simpson's paradox and **−99.7% rows** on exogenous outages.
+- **SQL queries:** **11 vs. 22 (−50%)**, with 3 of 8 questions resolved at **0 SQL queries**.
+- **Warehouse scan volume:** **−81.7% rows scanned** (4.68M vs. 25.60M) and **−80.4% physical bytes read** (17.0 MB vs. 87.0 MB in local DuckDB), including **−95.9% bytes** on Simpson's paradox and **−99.7% rows** on broad outage months.
+- **Rubric score & honest audit:** Treatment scored **80/80** vs. Control's **73/80**, with 7 of 8 questions tied at 10/10. An independent audit showed the 7-point gap on Q6 was *not* blind overfitting by Control—Control actually cross-validated across months and ranked `category × department` #1, matching the Atlas's own full-year unexplained share (17.5% vs. Control's 17.2%). The gap came from fixed monthly shrinkage (`m=20` on ~2,000-row months) and all-or-nothing YAML proxy copying.
 
-For the interactive solver simulator, domain explorer, and per-question benchmark breakdown, open the [interactive Variance Atlas page](/VarianceAtlas/).
+### What Genuinely Survives Scrutiny
+
+The honest takeaway is narrower and stronger than "AI solves why":
+
+1. **Default-on negative results ("don't bother"):** Precomputing that 99% of return-rate variance is unexplained stops analysts and agents from burning turns or targeting campaigns on noise.
+2. **Exact arithmetic nobody runs by hand:** Running symmetric Kitagawa / Brinson mix-vs-rate checks automatically on every ratio every month catches real Simpson's paradox reversals before anyone misreads a flat headline.
+3. **Half the exploratory SQL for strong agents**—while keeping in mind that uniformity measures *breadth* (not guaranteed exogeneity), `causal_role` tags are team-dependent opinions rather than physical laws, and a precomputed cache still needs human judgment in the room.
+
+For the interactive workflow model, exact compiled cards, and per-question benchmark breakdown, open the [interactive Variance Atlas page](/VarianceAtlas/).

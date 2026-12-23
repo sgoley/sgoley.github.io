@@ -86,7 +86,7 @@
         </div>
         <h1>A deterministic map for <span class="hero-gradient">probabilistic</span> analysts.</h1>
         <p class="hero-desc">
-          LLM solvers are generative and probabilistic by nature. Ask slightly rephrased versions of <em>"why did margin move?"</em> and a SQL agent wanders down different branches, overfits high-cardinality noise, or restates accounting identities. The <strong>Semantic Variance Atlas</strong> pre-calculates an agreed-upon map of statistically significant variance across every metric and business lever—so every run anchors to the same ground truth before touching the warehouse.
+          LLM solvers are generative and probabilistic by nature. Left alone in a SQL warehouse, they re-discover the same exploratory statistics from scratch on every turn—and rarely check whether a ratio hides a mix shift or whether a dataset has no usable signal at all. The <strong>Semantic Variance Atlas</strong> precomputes cross-validated stepwise drivers, exact mix-vs-rate splits, and default-on negative results as a lightweight cache—giving agents a shared statistical starting point in &lt;1 ms before they run verification SQL.
         </p>
 
         <div class="hero-cta-group">
@@ -110,7 +110,7 @@
           </div>
           <div class="hero-badge-item">
             <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-            <span>Leak-free stop-digging gauge</span>
+            <span>Broad-shift &amp; negative-result flags</span>
           </div>
         </div>
       </div>
@@ -119,7 +119,7 @@
       <div class="solver-stage" aria-label="Interactive probabilistic solver comparison">
         <div class="stage-top">
           <div>
-            <div class="stage-eyebrow">AGENT SOLVER BEHAVIOR SIMULATOR</div>
+            <div class="stage-eyebrow">CONCEPTUAL MODEL • ILLUSTRATIVE WORKFLOW</div>
           </div>
           <div class="mode-switch" role="tablist" aria-label="Solver mode">
             <button class="mode-btn active" data-mode="blind" role="tab" aria-selected="true">Blind SQL Agent</button>
@@ -202,7 +202,7 @@
         <span class="section-tag">02 • Interactive Atlas Inspector</span>
         <h2 class="section-title">What the agent reads before writing a single SQL query.</h2>
         <p class="section-subtitle">
-          Every metric in the semantic layer compiles into a compact, read-only JSON card served in under a millisecond with zero warehouse scans. Switch across domains and real compiled scenarios below to inspect the exact stepwise drivers, mix-vs-rate splits, excluded proxies, and stop-digging signals.
+          Every metric in the semantic layer compiles into a compact, read-only JSON card served in under a millisecond with zero warehouse scans. Retail and e-commerce tabs show exact values from compiled local snapshots; the trading tab shows a synthetic cross-domain portability fixture.
         </p>
       </div>
 
@@ -355,18 +355,18 @@
   <section class="section" id="benchmark">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">04 • Blind Empirical Proof</span>
-        <h2 class="section-title">What happened when two identical agents solved 8 executive questions blind.</h2>
+        <span class="section-tag">04 • Blind Empirical Proof (And Its Limits)</span>
+        <h2 class="section-title">A strong agent already gets most of this right—the Atlas gets it there with half the SQL.</h2>
         <p class="section-subtitle">
-          We compiled 506 read-only atlas cards across 25 real semantic metrics spanning two business stacks (local retail with operational shocks + a 7-table e-commerce star schema), then ran two identical frontier analyst agents head-to-head: <strong>Control</strong> (SQL + semantic YAML + incident search) vs. <strong>Treatment</strong> (identical tools + read-only Variance Atlas).
+          We compiled 506 read-only atlas cards across 25 synthetic retail and e-commerce metrics, then ran two identical frontier analyst agents (single run per arm) across 8 structured questions: <strong>Control</strong> (SQL + semantic YAML + incident search) vs. <strong>Treatment</strong> (identical tools + read-only Variance Atlas).
         </p>
       </div>
 
       <div class="kpi-strip">
         <div class="kpi-card">
-          <div class="kpi-label">Graded Accuracy</div>
-          <div class="kpi-big">80 / 80</div>
-          <div class="kpi-sub">100% vs. 91.3% (0 vs. 1 false story)</div>
+          <div class="kpi-label">Graded Rubric (Single Run)</div>
+          <div class="kpi-big">80 vs 73</div>
+          <div class="kpi-sub">7/8 ties • Q6 gap driven by rubric/shrinkage</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">SQL Queries Run</div>
@@ -381,7 +381,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Physical Bytes Read</div>
           <div class="kpi-big">&minus;80.4%</div>
-          <div class="kpi-sub">17.0 MB vs. 87.0 MB read</div>
+          <div class="kpi-sub">17.0 MB vs. 87.0 MB (local DuckDB)</div>
         </div>
       </div>
 
@@ -391,18 +391,18 @@
           <div class="ab-metric-switch" role="tablist">
             <button class="ab-btn active" data-ab="bytes">Bytes Read (MB)</button>
             <button class="ab-btn" data-ab="sql">SQL Queries</button>
-            <button class="ab-btn" data-ab="score">Accuracy (/10)</button>
+            <button class="ab-btn" data-ab="score">Rubric Score (/10)</button>
           </div>
         </div>
         <div id="ab-chart"></div>
 
         <div class="caveat-box">
-          <h4>Honest Limits &amp; Engineering Lessons</h4>
+          <h4>Devil's-Advocate Audit: What Actually Held Up (And What Didn't)</h4>
           <ul>
-            <li><strong>Why Q6 mattered most:</strong> Without the Atlas, Control got fooled by high-cardinality <code>brand</code> slicing on e-commerce margin (scoring 3/10 with a false narrative and understating unexplained variance by 11 points). With the Atlas, Treatment scored 10/10 at zero SQL queries by reading <code>brand: overfits_cv</code> directly.</li>
-            <li><strong>Strong baselines still work on simple SQL:</strong> A strong frontier model still solved 7/8 questions accurately without the Atlas—at 2&times; the SQL queries and 5.5&times; the rows scanned.</li>
-            <li><strong>Serve over persistent MCP, not per-call CLI:</strong> Atlas reads take &lt;0.4 ms over a persistent host-brokered socket; shelling out per call hides that speed behind process startup overhead.</li>
-            <li><strong>Don't build table routing for small marts:</strong> Cloud warehouse scan floors (like 10 MiB on BigQuery) erase byte-routing savings until raw event tables scale well past the floor. Build the <em>Variance Atlas</em> first; add grain routing only where Lookup-vs-Oracle tests prove real scan savings.</li>
+            <li><strong>Q6 was a shrinkage &amp; rubric artifact, not blind overfitting:</strong> Control actually <em>did</em> cross-validate across months and ranked <code>category &times; department</code> #1. Its 17.2% unexplained share matched the Atlas's own full-year estimate (17.5%); the 28.1% rubric target came from fixed <code>m=20</code> shrinkage on small ~2,000-row monthly windows, plus all-or-nothing YAML proxy listing.</li>
+            <li><strong>Uniformity measures breadth, not exogeneity:</strong> A company-wide pricing policy moves every store uniformly (falsely triggering <code>uniform_exogenous_shock</code>), while a localized single-region or single-rail outage does not. Treat <code>stop_digging</code> as a broad-shift smoke alarm, not proof of external fault.</li>
+            <li><strong><code>causal_role</code> tags are opinions, not laws of physics:</strong> <code>supply_cost_usd</code> was tagged <code>downstream_proxy</code>, yet verifying unit supply cost was still the right proof of a supplier surcharge. Causal role depends on who is asking and what they can change.</li>
+            <li><strong>What genuinely survives:</strong> (1) <strong>Default-on negative results</strong> (telling an agent <em>"99% unexplained, don't bother targeting returns"</em> before it burns turns), (2) <strong>automatic exact Kitagawa / Brinson mix-vs-rate alerts</strong> on every ratio every month, and (3) <strong>cutting exploratory SQL in half</strong> when served over a persistent &lt;0.4 ms MCP socket (not per-call CLI, where process startup erased wall-clock gains).</li>
           </ul>
         </div>
       </div>
